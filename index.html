@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>学术沙龙　试玩</title>
+<script>(function(){var d=document.documentElement,p=null;try{p=localStorage.getItem("chem.theme.v1")}catch(e){}p=p==="dark"||p==="light"?p:"system";d.dataset.themePreference=p;d.dataset.theme=p!=="system"?p:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<script>
+// 双击打开的网页，有的 Chrome（见过的是 Linux 上的 158）读存档太早就接不上：读到的是空的，写进去的也留不下来。
+// 只有读得到上一次写的记号，才算接上了，不然写下记号再开一次。大文件还没读，看不出重开过。次数记在 window.name 里。
+(function () {
+  if (location.protocol !== "file:") return;
+  var MARK = "salon-trial-here", TRIES = 8, tried = +(/^salon-try-(\d)$/.exec(window.name) || [])[1] || 0;
+  try {
+    if (!localStorage.getItem(MARK) && tried < TRIES) {
+      localStorage.setItem(MARK, "1");
+      window.name = "salon-try-" + (tried + 1);
+      location.reload();
+    } else window.name = "";
+  } catch (e) {}
+})();
+</script>
+<meta name="robots" content="noindex"/>
+<link rel="stylesheet" href="files/style.css?v=2026-12-27-4d3d505"/>
+<script defer src="files/engine.js?v=2026-12-27-4d3d505"></script>
+<script defer src="files/app.js?v=2026-12-27-4d3d505"></script>
+</head>
+<body><div id="root" data-mode="chem-cards"></div></body>
+</html>
